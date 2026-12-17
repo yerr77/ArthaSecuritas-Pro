@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArthaSecuritas Pro v2 — Terminal Trading Multi-Level, IHSG 963 Emiten & Heatmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- CSS TERPISAH NAMUN TETAP TERSAMBUNG -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- GLOBAL TOPBAR -->
+  <header class="topbar">
+    <div class="brand-group">
+      <button class="brand-btn" onclick="navigate('landing')">
+        <div class="brand-logo">AS</div>
+        <div>
+          <div class="brand-title">Artha<span class="text-up">Securitas</span></div>
+          <div class="brand-sub">Institutional Terminal v2</div>
+        </div>
+      </button>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-nav="landing" onclick="navigate('landing')">Beranda</button>
+        <button class="nav-btn" data-nav="terminal" onclick="navigate('terminal')">Terminal Pro</button>
+        <button class="nav-btn" data-nav="ihsg" onclick="navigate('ihsg')">IHSG (963)</button>
+        <button class="nav-btn" data-nav="heatmap" onclick="navigate('heatmap')">Heatmap</button>
+        <button class="nav-btn" data-nav="ipo" onclick="navigate('ipo')">e-IPO</button>
+        <button class="nav-btn" data-nav="stream" onclick="navigate('stream')">Stream</button>
+        <button class="nav-btn" data-nav="news" onclick="navigate('news')">Berita Asli</button>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <div class="live-pill">
+        <span class="pulse-dot"></span>
+        <span class="text-muted">IHSG</span>
+        <span id="navIhsg" class="mono fw-bold text-up">7.245,80 (+0,84%)</span>
+      </div>
+      <div id="guestBox">
+        <button class="btn btn-primary btn-sm" onclick="navigate('register')">Daftar / Login</button>
+      </div>
+      <div id="userBox" class="hidden" style="display:flex;align-items:center;gap:8px;">
+        <div class="user-chip">
+          <span id="navUserName" class="fw-bold">Investor</span>
+          <span id="navUserCash" class="mono text-up">Rp 100.000.000</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="openPortfolio()">Portofolio</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE 1: LANDING -->
+  <section id="page-landing" class="page-section active">
+    <div class="ticker-wrap">
+      <div id="landingTicker" class="ticker-track mono"></div>
+    </div>
+
+    <div class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-up">● Multi-Level Terminal • Real-Time Chart & Orderbook</span>
+          <h1 class="hero-title">
+            Ekosistem Trading <span class="gradient-text">Sekuritas Profesional</span> dalam Satu Layar
+          </h1>
+          <p class="hero-desc">
+            Dirancang dengan arsitektur HTML & CSS terpisah yang modular. Dilengkapi <strong>963 emiten BEI</strong> dalam 11 sektor resmi IDX-IC, <strong>Market Heatmap</strong>, <strong>3 Mode Terminal</strong> (Simpel, Menengah, Pro Broker Cockpit), <strong>Broker Summary</strong>, <strong>Bandarmology Bar</strong>, <strong>e-IPO</strong>, <strong>Stream Komunitas</strong>, serta tautan langsung ke berita keuangan asli.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="navigate('terminal'); setTerminalLevel('pro')">Buka Pro Broker Cockpit</button>
+            <button class="btn btn-ghost" onclick="navigate('register')">Buka Akun RDN Virtual</button>
+          </div>
+          <div class="kpi-grid-3">
+            <div class="kpi-card">
+              <div class="kpi-label">IHSG Composite</div>
+              <div id="heroIhsg" class="kpi-val mono text-up">7.245,80</div>
+              <div id="heroIhsgChg" class="kpi-sub mono text-up">+60,42 (+0,84%)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Emiten BEI</div>
+              <div class="kpi-val mono">963</div>
+              <div class="kpi-sub text-muted">11 Sektor IDX-IC</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Net Foreign Flow</div>
+              <div class="kpi-val mono text-up">+482B</div>
+              <div class="kpi-sub text-muted">Regular Market</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-window">
+          <div class="preview-chrome">
+            <div class="window-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+            <span class="mono">ArthaSecuritas Pro v2 — Desktop Multi-Panel</span>
+          </div>
+          <img class="preview-img" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80" onerror="this.src='https://stockbit.com/assets/img/stockbit.jpg'" alt="Terminal Trading Preview" />
+          <div class="preview-footer">
+            <div>
+              <div class="fw-bold" style="font-size:13px;color:#fff;">Referensi: Stockbit Desktop & Ajaib</div>
+              <div class="text-muted" style="font-size:11px;">Depth Bid/Offer, Running Trade Tape, Broker Summary</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="navigate('heatmap')">Lihat Heatmap →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container section-block">
+      <div class="section-head">
+        <div>
+          <h2>Top Movers & Live Bid/Offer</h2>
+          <p>Klik baris emiten mana saja untuk langsung mengeksekusi analisa & order di Terminal.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="navigate('ihsg')">Semua 963 Emiten →</button>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <table class="data-table mono">
+          <thead>
+            <tr>
+              <th>Emiten</th>
+              <th>Sektor</th>
+              <th class="text-right">Last</th>
+              <th class="text-right">Change %</th>
+              <th class="text-right">Best Bid</th>
+              <th class="text-right">Best Offer</th>
+              <th class="text-right">Volume</th>
+              <th class="text-right">Value (Est)</th>
+              <th class="text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="landingMoversBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color:#fff;">ArthaSecuritas Pro v2</strong> — Arsitektur modular <code class="text-up">index.html</code> + <code class="text-up">styles.css</code>.
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="badge badge-neutral">IDX Member</span>
+          <span class="badge badge-neutral">KSEI</span>
+          <span class="badge badge-neutral">IDClear</span>
+          <span class="badge badge-neutral">SIPF</span>
+          <span class="badge badge-neutral">LAPS SJK</span>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- PAGE 2: TERMINAL TRADING (3 LEVEL: SIMPEL, MENENGAH, PRO BROKER) -->
+  <section id="page-terminal" class="page-section">
+    <div class="terminal-toolbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="text-muted" style="font-size:11px;font-weight:600;">Level Tampilan:</span>
+        <div class="level-switcher">
+          <button class="lvl-btn" id="lvl-simple" onclick="setTerminalLevel('simple')">Simpel</button>
+          <button class="lvl-btn active" id="lvl-medium" onclick="setTerminalLevel('medium')">Menengah</button>
+          <button class="lvl-btn" id="lvl-pro" onclick="setTerminalLevel('pro')">Pro Broker (Rumit)</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+        <span id="termSymBadge" class="badge badge-neutral mono">BBCA</span>
+        <span id="termSymPrice" class="mono fw-bold text-up">9.875 (+1,28%)</span>
+      </div>
+    </div>
+    <div id="terminalWorkspace" class="terminal-workspace"></div>
+  </section>
+
+  <!-- PAGE 3: IHSG 963 EMITEN -->
+  <section id="page-ihsg" class="page-section">
+    <div class="container section-block">
+      <div class="section-head">
+        <div>
+          <h2>Direktori Lengkap IHSG (963 Emiten BEI)</h2>
+          <p>Dikelompokkan dalam 11 sektor resmi IDX-IC dengan pencarian cepat, filter sektor, dan pagination.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="ihsgSearch" class="input" type="text" placeholder="Cari kode / nama..." oninput="renderIhsgTable()" />
+          <select id="ihsgSector" class="select" onchange="ihsgPage=1; renderIhsgTable()">
+            <option value="ALL">Semua 11 Sektor</option>
+          </select>
+        </div>
+      </div>
+      <div id="sectorCards" class="sector-grid"></div>
+      <div class="card" style="overflow-x:auto;">
+        <table class="data-table mono">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Nama Perusahaan</th>
+              <th>Sektor IDX-IC</th>
+              <th class="text-right">Last</th>
+              <th class="text-right">Chg %</th>
+              <th class="text-right">Bid</th>
+              <th class="text-right">Offer</th>
+              <th class="text-center">Data</th>
+              <th class="text-center">Trade</th>
+            </tr>
+          </thead>
+          <tbody id="ihsgTableBody"></tbody>
+        </table>
+        <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;background:var(--bg-panel-2);border-top:1px solid var(--border);font-size:12px;">
+          <span id="ihsgInfo" class="text-muted">Menampilkan data</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn btn-ghost btn-sm" onclick="changePage(-1)">← Prev</button>
+            <span id="ihsgPageNum" class="mono fw-bold">1</span>
+            <button class="btn btn-ghost btn-sm" onclick="changePage(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: MARKET HEATMAP -->
+  <section id="page-heatmap" class="page-section">
+    <div class="container section-block">
+      <div class="section-head">
+        <div>
+          <h2>Market Heatmap IDX (Peta Panas Saham)</h2>
+          <p>Visualisasi pergerakan harian saham-saham utama IDX. Hijau menandakan akumulasi/kenaikan, merah menandakan tekanan jual.</p>
+        </div>
+      </div>
+      <div id="heatmapGrid" class="heatmap-grid"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: e-IPO -->
+  <section id="page-ipo" class="page-section">
+    <div class="container section-block">
+      <div class="section-head">
+        <div>
+          <h2>Penawaran Umum Perdana (e-IPO)</h2>
+          <p>Daftar calon emiten baru yang sedang dalam tahap Book Building & Offering.</p>
+        </div>
+      </div>
+      <div id="ipoGrid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: STREAM -->
+  <section id="page-stream" class="page-section">
+    <div class="stream-wrap">
+      <div class="section-head">
+        <div>
+          <h2>Stream Komunitas Investor</h2>
+          <p>Tulis analisa dengan cashtag seperti <code class="text-up">$BBCA</code> atau <code class="text-up">$ADRO</code>.</p>
+        </div>
+      </div>
+      <div class="card card-pad" style="margin-bottom:18px;">
+        <textarea id="streamInput" class="textarea input-full" rows="3" placeholder="Bagikan ide trading atau analisa teknikal/fundamental kamu..."></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+          <div style="display:flex;gap:8px;">
+            <button id="sentBull" class="badge badge-up" style="cursor:pointer;padding:5px 12px;" onclick="setSent('BULLISH')">▲ Bullish</button>
+            <button id="sentBear" class="badge badge-neutral" style="cursor:pointer;padding:5px 12px;" onclick="setSent('BEARISH')">▼ Bearish</button>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="postStream()">Posting</button>
+        </div>
+      </div>
+      <div id="streamFeed"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 7: BERITA ASLI -->
+  <section id="page-news" class="page-section">
+    <div class="container section-block">
+      <div class="section-head">
+        <div>
+          <h2>Portal Berita Keuangan Asli</h2>
+          <p>Terhubung langsung ke situs berita ekonomi & pasar modal terpercaya di Indonesia.</p>
+        </div>
+      </div>
+      <div id="newsGrid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 8: REGISTER -->
+  <section id="page-register" class="page-section">
+    <div class="auth-wrap">
+      <div class="card card-pad">
+        <div style="text-align:center;margin-bottom:20px;">
+          <div class="brand-logo" style="margin:0 auto 10px;width:44px;height:44px;font-size:16px;">AS</div>
+          <h2 style="font-size:20px;color:#fff;">Buat Akun RDN Virtual</h2>
+          <p class="text-muted" style="font-size:12px;margin-top:4px;">Langsung dapat saldo simulasi Rp 100.000.000 untuk latihan trading.</p>
+        </div>
+        <form onsubmit="handleRegister(event)" style="display:flex;flex-direction:column;gap:12px;font-size:12px;">
+          <div>
+            <label class="text-muted" style="display:block;margin-bottom:4px;">Nama Lengkap</label>
+            <input id="regName" class="input input-full" type="text" required placeholder="Contoh: Yerland Argya" />
+          </div>
+          <div>
+            <label class="text-muted" style="display:block;margin-bottom:4px;">Email Aktif</label>
+            <input id="regEmail" class="input input-full" type="email" required placeholder="nama@email.com" />
+          </div>
+          <div>
+            <label class="text-muted" style="display:block;margin-bottom:4px;">Bank RDN</label>
+            <select id="regBank" class="select input-full">
+              <option>BCA (Bank Central Asia)</option>
+              <option>Bank Jago</option>
+              <option>BRI (Bank Rakyat Indonesia)</option>
+              <option>Bank Mandiri</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:6px;padding:11px;">Aktifkan Akun Sekarang</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO MODAL -->
+  <div id="portfolioModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong style="font-size:14px;">Portofolio & Posisi Aktif</strong>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('portfolioModal').classList.add('hidden')">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="kpi-grid-3" style="margin-bottom:16px;">
+          <div class="kpi-card"><div class="kpi-label">Buying Power</div><div id="portCash" class="kpi-val mono" style="font-size:15px;">Rp 100.000.000</div></div>
+          <div class="kpi-card"><div class="kpi-label">Nilai Saham</div><div id="portVal" class="kpi-val mono" style="font-size:15px;">Rp 0</div></div>
+          <div class="kpi-card"><div class="kpi-label">Floating P/L</div><div id="portPL" class="kpi-val mono text-up" style="font-size:15px;">Rp 0</div></div>
+        </div>
+        <div id="portHoldings"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastBox" class="toast-container"></div>
+
+  <script>
+    const sectors = [
+      { id: 'Financials', name: 'Keuangan (Financials)', count: 105 },
+      { id: 'Consumer Non-Cyclicals', name: 'Konsumer Primer', count: 132 },
+      { id: 'Consumer Cyclicals', name: 'Konsumer Non-Primer', count: 162 },
+      { id: 'Energy', name: 'Energi (Energy)', count: 90 },
+      { id: 'Basic Materials', name: 'Barang Baku', count: 112 },
+      { id: 'Industrials', name: 'Perindustrian', count: 66 },
+      { id: 'Healthcare', name: 'Kesehatan', count: 35 },
+      { id: 'Properties & Real Estate', name: 'Properti & Real Estat', count: 94 },
+      { id: 'Technology', name: 'Teknologi', count: 47 },
+      { id: 'Infrastructures', name: 'Infrastruktur', count: 71 },
+      { id: 'Transportation & Logistic', name: 'Transportasi & Logistik', count: 49 }
+    ];
+
+    const realEmitens = [
+      { s: 'BBCA', n: 'Bank Central Asia Tbk', sec: 'Financials', p: 9875, o: 9750, v: 48200000, tick: 25 },
+      { s: 'BBRI', n: 'Bank Rakyat Indonesia Tbk', sec: 'Financials', p: 4590, o: 4520, v: 112400000, tick: 10 },
+      { s: 'BMRI', n: 'Bank Mandiri Tbk', sec: 'Financials', p: 6175, o: 6250, v: 54100000, tick: 25 },
+      { s: 'BBNI', n: 'Bank Negara Indonesia Tbk', sec: 'Financials', p: 4920, o: 4870, v: 33200000, tick: 10 },
+      { s: 'BRIS', n: 'Bank Syariah Indonesia Tbk', sec: 'Financials', p: 2890, o: 2810, v: 41000000, tick: 10 },
+      { s: 'TLKM', n: 'Telkom Indonesia Tbk', sec: 'Infrastructures', p: 2780, o: 2740, v: 68900000, tick: 10 },
+      { s: 'ISAT', n: 'Indosat Ooredoo Hutchison Tbk', sec: 'Infrastructures', p: 2450, o: 2410, v: 19200000, tick: 10 },
+      { s: 'EXCL', n: 'XL Axiata Tbk', sec: 'Infrastructures', p: 2290, o: 2260, v: 15100000, tick: 10 },
+      { s: 'JSMR', n: 'Jasa Marga Tbk', sec: 'Infrastructures', p: 4680, o: 4650, v: 8500000, tick: 10 },
+      { s: 'ASII', n: 'Astra International Tbk', sec: 'Industrials', p: 5050, o: 4980, v: 22300000, tick: 10 },
+      { s: 'UNTR', n: 'United Tractors Tbk', sec: 'Industrials', p: 26850, o: 26400, v: 2100000, tick: 25 },
+      { s: 'ADRO', n: 'Alamtri Resources Tbk', sec: 'Energy', p: 2380, o: 2340, v: 58000000, tick: 10 },
+      { s: 'PTBA', n: 'Bukit Asam Tbk', sec: 'Energy', p: 2810, o: 2790, v: 14500000, tick: 10 },
+      { s: 'PGAS', n: 'Perusahaan Gas Negara Tbk', sec: 'Energy', p: 1595, o: 1580, v: 26700000, tick: 5 },
+      { s: 'BREN', n: 'Barito Renewables Energy Tbk', sec: 'Energy', p: 9250, o: 9050, v: 19800000, tick: 25 },
+      { s: 'AMMN', n: 'Amman Mineral Internasional Tbk', sec: 'Basic Materials', p: 8825, o: 8950, v: 18400000, tick: 25 },
+      { s: 'ANTM', n: 'Aneka Tambang Tbk', sec: 'Basic Materials', p: 1625, o: 1580, v: 91500000, tick: 5 },
+      { s: 'MDKA', n: 'Merdeka Copper Gold Tbk', sec: 'Basic Materials', p: 2040, o: 2010, v: 39200000, tick: 10 },
+      { s: 'BRPT', n: 'Barito Pacific Tbk', sec: 'Basic Materials', p: 965, o: 940, v: 145000000, tick: 5 },
+      { s: 'INDF', n: 'Indofood Sukses Makmur Tbk', sec: 'Consumer Non-Cyclicals', p: 7725, o: 7650, v: 6400000, tick: 25 },
+      { s: 'ICBP', n: 'Indofood CBP Tbk', sec: 'Consumer Non-Cyclicals', p: 11850, o: 11700, v: 4200000, tick: 25 },
+      { s: 'UNVR', n: 'Unilever Indonesia Tbk', sec: 'Consumer Non-Cyclicals', p: 1890, o: 1920, v: 29800000, tick: 5 },
+      { s: 'AMRT', n: 'Sumber Alfaria Trijaya Tbk', sec: 'Consumer Non-Cyclicals', p: 2940, o: 2890, v: 31500000, tick: 10 },
+      { s: 'ACES', n: 'Aspirasi Hidup Indonesia Tbk', sec: 'Consumer Cyclicals', p: 825, o: 810, v: 44100000, tick: 5 },
+      { s: 'MAPI', n: 'Mitra Adiperkasa Tbk', sec: 'Consumer Cyclicals', p: 1490, o: 1465, v: 17900000, tick: 5 },
+      { s: 'KLBF', n: 'Kalbe Farma Tbk', sec: 'Healthcare', p: 1485, o: 1470, v: 22000000, tick: 5 },
+      { s: 'MIKA', n: 'Mitra Keluarga Karyasehat Tbk', sec: 'Healthcare', p: 2680, o: 2650, v: 7800000, tick: 10 },
+      { s: 'GOTO', n: 'GoTo Gojek Tokopedia Tbk', sec: 'Technology', p: 70, o: 68, v: 980000000, tick: 1 },
+      { s: 'BUKA', n: 'Bukalapak.com Tbk', sec: 'Technology', p: 124, o: 121, v: 115000000, tick: 1 },
+      { s: 'BSDE', n: 'Bumi Serpong Damai Tbk', sec: 'Properties & Real Estate', p: 995, o: 980, v: 28900000, tick: 5 },
+      { s: 'CTRA', n: 'Ciputra Development Tbk', sec: 'Properties & Real Estate', p: 1090, o: 1075, v: 19400000, tick: 5 },
+      { s: 'BKSL', n: 'Sentul City Tbk', sec: 'Properties & Real Estate', p: 76, o: 72, v: 320000000, tick: 1 },
+      { s: 'BIRD', n: 'Blue Bird Tbk', sec: 'Transportation & Logistic', p: 1620, o: 1595, v: 4900000, tick: 5 }
+    ];
+
+    const allEmitens = [...realEmitens.map(e => ({ ...e, isReal: true }))];
+    const used = new Set(allEmitens.map(e => e.s));
+    const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const randCode = () => {
+      let c = '';
+      do { c = ''; for (let i = 0; i < 4; i++) c += abc[Math.floor(Math.random() * 26)]; } while (used.has(c));
+      used.add(c); return c;
+    };
+    sectors.forEach(sec => {
+      const need = sec.count - allEmitens.filter(e => e.sec === sec.id).length;
+      for (let i = 0; i < need; i++) {
+        const s = randCode();
+        const o = [70, 120, 210, 350, 580, 920, 1450, 2300][Math.floor(Math.random() * 8)];
+        const tick = o < 200 ? 1 : o < 500 ? 2 : o < 2000 ? 5 : 10;
+        allEmitens.push({
+          s, n: `PT ${s} ${sec.id.split(' ')[0]} Tbk`, sec: sec.id,
+          p: Math.max(50, o + Math.floor((Math.random() - 0.48) * 12) * tick),
+          o, v: Math.floor(Math.random() * 14000000) + 120000, tick, isReal: false
+        });
+      }
+    });
+
+    let activeSym = 'BBCA';
+    let terminalLevel = 'medium';
+    let ihsgPage = 1;
+    let ihsgVal = 7245.80;
+    let user = JSON.parse(localStorage.getItem('artha_v2_user') || 'null');
+    let cash = 100000000;
+    let portfolio = {};
+    let sentMode = 'BULLISH';
+
+    const streamPosts = [
+      { user: 'RakaPratama', tag: 'PRO', time: '2m lalu', sent: 'BULLISH', text: '$BBCA bid tebal di 9.850, asing konsisten net buy. Target swing pendek 10.100.', likes: 45 },
+      { user: 'Sinta_IDX', tag: 'ANALIS', time: '10m lalu', sent: 'BULLISH', text: 'Energi ($ADRO, $BREN, $PGAS) volume breakout sesi siang.', likes: 31 },
+      { user: 'DimasValue', tag: 'INVESTOR', time: '22m lalu', sent: 'BEARISH', text: 'Waspada volatilitas saham lapis ketiga tanpa dukungan laba bersih. Disiplin SL.', likes: 58 }
+    ];
+
+    const ipoList = [
+      { code: 'NUSA', name: 'PT Nusantara Data Center Tbk', sector: 'Technology', price: 'Rp 190 - 220', stage: 'Offering', date: '22 Des 2026', img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80' },
+      { code: 'MERA', name: 'PT Merah Putih Energi Hijau Tbk', sector: 'Energy', price: 'Rp 280 - 320', stage: 'Book Building', date: '05 Jan 2027', img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80' },
+      { code: 'SARI', name: 'PT Sari Pangan Modern Tbk', sector: 'Consumer Non-Cyclicals', price: 'Rp 135 - 155', stage: 'Book Building', date: '12 Jan 2027', img: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    const realNews = [
+      { source: 'Kompas Money', title: 'Update Berita Saham, IHSG & Pasar Modal', desc: 'Liputan terkini pergerakan IHSG, kebijakan moneter, dan emiten BEI.', url: 'https://money.kompas.com/market', img: 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=600&q=80' },
+      { source: 'CNBC Indonesia', title: 'Market & Analisis Saham Real-Time', desc: 'Breaking news pasar modal, komoditas, dan rekomendasi harian.', url: 'https://www.cnbcindonesia.com/market', img: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80' },
+      { source: 'Kontan.co.id', title: 'Investasi, Aksi Korporasi & Dividen', desc: 'Laporan mendalam laporan keuangan emiten, dividen, dan e-IPO.', url: 'https://investasi.kontan.co.id/', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80' },
+      { source: 'Bisnis.com', title: 'Market & Bursa Efek Indonesia', desc: 'Informasi pasar modal, obligasi, reksa dana, dan sentimen global.', url: 'https://market.bisnis.com/', img: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80' },
+      { source: 'IDX Channel', title: 'Kanal Resmi Berita Pasar Modal BEI', desc: 'Berita resmi seputar bursa, emiten baru listing, dan suspensi.', url: 'https://www.idxchannel.com/market-news', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80' },
+      { source: 'Investor.id', title: 'Berita Ekonomi & Rekomendasi Saham', desc: 'Proyeksi IHSG harian, aliran dana asing, dan berita korporasi.', url: 'https://investor.id/market-and-corporate', img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    const fmtRp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+    const fmtNum = n => Math.round(n).toLocaleString('id-ID');
+    const fmtVol = v => v >= 1e9 ? (v/1e9).toFixed(1)+'B' : v >= 1e6 ? (v/1e6).toFixed(1)+'M' : (v/1e3).toFixed(0)+'K';
+    const getE = sym => allEmitens.find(e => e.s === sym) || allEmitens[0];
+
+    function toast(msg) {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function navigate(page) {
+      document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active', 'terminal-active'));
+      const t = document.getElementById('page-' + page);
+      if (page === 'terminal') { t.classList.add('active', 'terminal-active'); renderTerminal(); }
+      else t.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === page));
+      window.scrollTo(0, 0);
+    }
+
+    function openSym(sym) { activeSym = sym; navigate('terminal'); }
+
+    function updateAuthUI() {
+      if (user) {
+        document.getElementById('guestBox').classList.add('hidden');
+        document.getElementById('userBox').classList.remove('hidden');
+        document.getElementById('navUserName').textContent = user.name;
+        document.getElementById('navUserCash').textContent = fmtRp(cash);
+      }
+    }
+    function handleRegister(e) {
+      e.preventDefault();
+      user = { name: document.getElementById('regName').value, email: document.getElementById('regEmail').value, bank: document.getElementById('regBank').value };
+      localStorage.setItem('artha_v2_user', JSON.stringify(user));
+      updateAuthUI();
+      toast('Akun aktif! Saldo virtual Rp 100.000.000 siap digunakan.');
+      navigate('terminal');
+    }
+
+    function renderLanding() {
+      const tHTML = allEmitens.slice(0, 14).map(e => {
+        const pct = ((e.p - e.o) / e.o) * 100;
+        return `<span class="ticker-item" onclick="openSym('${e.s}')"><b>${e.s}</b> <span class="${pct>=0?'text-up':'text-down'}">${fmtNum(e.p)} (${pct>=0?'+':''}${pct.toFixed(2)}%)</span></span>`;
+      }).join('');
+      document.getElementById('landingTicker').innerHTML = tHTML + tHTML;
+
+      document.getElementById('landingMoversBody').innerHTML = allEmitens.slice(0, 12).map(e => {
+        const pct = ((e.p - e.o) / e.o) * 100;
+        const valB = ((e.p * e.v) / 1e9).toFixed(1) + 'B';
+        return `<tr onclick="openSym('${e.s}')">
+          <td class="fw-bold" style="color:#fff;">${e.s}</td>
+          <td class="text-muted" style="font-family:var(--font-sans);">${e.sec}</td>
+          <td class="text-right fw-bold">${fmtNum(e.p)}</td>
+          <td class="text-right ${pct>=0?'text-up':'text-down'}">${pct>=0?'+':''}${pct.toFixed(2)}%</td>
+          <td class="text-right text-up">${fmtNum(e.p - e.tick)}</td>
+          <td class="text-right text-down">${fmtNum(e.p + e.tick)}</td>
+          <td class="text-right text-muted">${fmtVol(e.v)}</td>
+          <td class="text-right text-muted">Rp ${valB}</td>
+          <td class="text-center"><span class="badge badge-up">Trade</span></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function tvFrame(sym) {
+      const cfg = encodeURIComponent(JSON.stringify({ symbol: "IDX:" + sym, interval: "D", timezone: "Asia/Jakarta", theme: "dark", style: "1", locale: "id", allow_symbol_change: true, autosize: true }));
+      return `<iframe style="width:100%;height:100%;border:0;" src="https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=id#${cfg}"></iframe>`;
+    }
+
+    function depthHTML(e) {
+      let rows = '';
+      for (let i = 0; i < 8; i++) {
+        const b = e.p - i * e.tick;
+        const a = e.p + (i + 1) * e.tick;
+        const bl = Math.floor(Math.random() * 2400) + 180;
+        const al = Math.floor(Math.random() * 2400) + 180;
+        const bw = Math.min(50, Math.round((bl / 2600) * 50));
+        const aw = Math.min(50, Math.round((al / 2600) * 50));
+        rows += `<div class="ob-row mono">
+          <div class="ob-bar-bid" style="width:${bw}%;"></div>
+          <div class="ob-bar-ask" style="width:${aw}%;"></div>
+          <span class="text-muted">${fmtNum(bl)}</span>
+          <span class="text-right text-up fw-bold">${fmtNum(b)}</span>
+          <span class="text-down fw-bold" style="padding-left:8px;">${fmtNum(a)}</span>
+          <span class="text-right text-muted">${fmtNum(al)}</span>
+        </div>`;
+      }
+      return rows;
+    }
+
+    function ticketHTML(e) {
+      return `<div style="display:flex;flex-direction:column;gap:10px;font-size:12px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button class="btn btn-primary" onclick="execOrder('BUY','${e.s}')">BELI ${e.s}</button>
+          <button class="btn btn-danger" onclick="execOrder('SELL','${e.s}')">JUAL ${e.s}</button>
+        </div>
+        <div class="kpi-card" style="padding:9px 11px;display:flex;justify-content:space-between;">
+          <span class="text-muted">Harga Market</span><span class="mono fw-bold">${fmtNum(e.p)}</span>
+        </div>
+        <div class="kpi-card" style="padding:9px 11px;display:flex;justify-content:space-between;">
+          <span class="text-muted">Buying Power</span><span class="mono fw-bold text-up">${fmtRp(cash)}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="text-muted">Lot:</span>
+          <input id="ticketLot" class="input mono" type="number" min="1" value="10" style="flex:1;" />
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;">
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('ticketLot').value=5">5L</button>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('ticketLot').value=10">10L</button>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('ticketLot').value=25">25L</button>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('ticketLot').value=50">50L</button>
+        </div>
+      </div>`;
+    }
+
+    function setTerminalLevel(lvl) {
+      terminalLevel = lvl;
+      ['simple', 'medium', 'pro'].forEach(l => document.getElementById('lvl-' + l).classList.toggle('active', l === lvl));
+      renderTerminal();
+    }
+
+    function renderTerminal() {
+      const e = getE(activeSym);
+      const pct = ((e.p - e.o) / e.o) * 100;
+      document.getElementById('termSymBadge').textContent = e.s;
+      document.getElementById('termSymPrice').textContent = `${fmtNum(e.p)} (${pct>=0?'+':''}${pct.toFixed(2)}%)`;
+      document.getElementById('termSymPrice').className = `mono fw-bold ${pct>=0?'text-up':'text-down'}`;
+
+      const ws = document.getElementById('terminalWorkspace');
+      const watchHTML = allEmitens.slice(0, 18).map(x => {
+        const xp = ((x.p - x.o) / x.o) * 100;
+        return `<div class="wl-item ${x.s===e.s?'active':''}" onclick="openSym('${x.s}')">
+          <div><div class="fw-bold" style="font-size:12px;">${x.s}</div><div class="text-dim" style="font-size:10px;">${x.sec.split(' ')[0]}</div></div>
+          <div class="mono text-right"><div style="font-size:12px;">${fmtNum(x.p)}</div><div class="${xp>=0?'text-up':'text-down'}" style="font-size:10px;">${xp>=0?'+':''}${xp.toFixed(2)}%</div></div>
+        </div>`;
+      }).join('');
+
+      if (terminalLevel === 'simple') {
+        ws.innerHTML = `<div class="term-simple-grid">
+          <div class="card" style="display:flex;flex-direction:column;min-height:440px;">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>${e.s}</strong> <span class="text-muted" style="font-size:12px;">${e.n}</span></div>
+              <span class="mono fw-bold ${pct>=0?'text-up':'text-down'}">${fmtNum(e.p)}</span>
+            </div>
+            <div style="flex:1;">${tvFrame(e.s)}</div>
+          </div>
+          <div class="card card-pad" style="height:fit-content;">
+            <h3 style="font-size:14px;margin-bottom:12px;">Order Cepat (Mode Simpel)</h3>
+            ${ticketHTML(e)}
+          </div>
+        </div>`;
+      } else if (terminalLevel === 'medium') {
+        ws.innerHTML = `<div class="term-medium-grid">
+          <div class="dock-panel" style="border-top:0;border-bottom:0;border-left:0;">
+            <div class="dock-header"><span>Watchlist IDX</span><span>18</span></div>
+            <div class="dock-body" style="padding:0;">${watchHTML}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;overflow:hidden;">
+            <div style="flex:1;min-height:280px;">${tvFrame(e.s)}</div>
+            <div class="dock-panel" style="height:210px;border-left:0;border-right:0;border-bottom:0;">
+              <div class="dock-header"><span>Order Book Depth (${e.s})</span><span class="text-up">LIVE</span></div>
+              <div class="dock-body">${depthHTML(e)}</div>
+            </div>
+          </div>
+          <div class="dock-panel" style="border-top:0;border-bottom:0;border-right:0;">
+            <div class="dock-header"><span>Order Ticket</span><span>${e.s}</span></div>
+            <div class="dock-body">${ticketHTML(e)}</div>
+          </div>
+        </div>`;
+      } else {
+        const tape = allEmitens.slice(0, 10).map(x => `<div class="mono" style="display:flex;justify-content:space-between;font-size:10px;padding:3px 0;border-bottom:1px solid rgba(31,42,56,0.45);">
+          <span class="text-dim">${new Date().toLocaleTimeString('id-ID')}</span>
+          <b style="color:#fff;">${x.s}</b>
+          <span class="${x.p>=x.o?'text-up':'text-down'}">${fmtNum(x.p)}</span>
+          <span class="text-muted">${Math.floor(Math.random()*600)+40}L</span>
+        </div>`).join('');
+
+        const brokers = [
+          { b: 'YP', n: 'Mirae Asset', v: '21,4B', s: 'BUY' },
+          { b: 'XL', n: 'Stockbit', v: '16,8B', s: 'BUY' },
+          { b: 'CC', n: 'Mandiri Sek.', v: '13,2B', s: 'BUY' },
+          { b: 'AK', n: 'UBS Sek.', v: '17,9B', s: 'SELL' },
+          { b: 'BK', n: 'J.P. Morgan', v: '11,4B', s: 'SELL' }
+        ].map(b => `<div class="mono" style="display:flex;justify-content:space-between;font-size:10px;padding:4px 0;border-bottom:1px solid rgba(31,42,56,0.45);">
+          <b class="${b.s==='BUY'?'text-up':'text-down'}">${b.b}</b>
+          <span class="text-muted" style="font-family:var(--font-sans);">${b.n}</span>
+          <span>${b.v}</span>
+        </div>`).join('');
+
+        ws.innerHTML = `<div class="term-pro-cockpit">
+          <div class="dock-panel pro-watchlist">
+            <div class="dock-header"><span>Market Watch</span><span>IDX</span></div>
+            <div class="dock-body" style="padding:0;">${watchHTML}</div>
+          </div>
+          <div class="dock-panel pro-chart">
+            <div class="dock-header"><span>TradingView Pro — IDX:${e.s}</span><span class="text-up">REAL-TIME</span></div>
+            <div style="flex:1;">${tvFrame(e.s)}</div>
+          </div>
+          <div class="dock-panel pro-depth">
+            <div class="dock-header"><span>Depth Bid/Offer</span><span>${e.s}</span></div>
+            <div class="dock-body">${depthHTML(e)}</div>
+          </div>
+          <div class="dock-panel pro-ticket">
+            <div class="dock-header"><span class="text-gold">Fast Ticket</span><span>DMA</span></div>
+            <div class="dock-body">${ticketHTML(e)}</div>
+          </div>
+          <div class="pro-bottom">
+            <div class="dock-panel">
+              <div class="dock-header"><span class="text-accent">Live Running Trade (Tape)</span><span>ALL</span></div>
+              <div class="dock-body">${tape}</div>
+            </div>
+            <div class="dock-panel">
+              <div class="dock-header"><span class="text-up">Broker Summary (${e.s})</span><span>NET</span></div>
+              <div class="dock-body">${brokers}</div>
+            </div>
+            <div class="dock-panel">
+              <div class="dock-header"><span>Bandarmology & Foreign Flow</span><span>1D</span></div>
+              <div class="dock-body mono" style="font-size:11px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;"><span class="text-muted">Foreign Buy</span><span class="text-up">Rp 156,2B</span></div>
+                <div style="display:flex;justify-content:space-between;"><span class="text-muted">Foreign Sell</span><span class="text-down">Rp 98,4B</span></div>
+                <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:6px;"><b>Net Foreign</b><b class="text-up">+Rp 57,8B</b></div>
+                <div>
+                  <div style="font-size:10px;color:var(--text-muted);margin-bottom:4px;">Power Ratio (Accumulation)</div>
+                  <div style="height:8px;border-radius:4px;background:var(--down);overflow:hidden;">
+                    <div style="width:64%;height:100%;background:var(--up);"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      }
+    }
+
+    function execOrder(side, sym) {
+      const e = getE(sym);
+      const lot = Math.max(1, Number(document.getElementById('ticketLot')?.value) || 1);
+      const val = e.p * lot * 100;
+      if (side === 'BUY') {
+        if (val > cash) return toast('Buying power tidak mencukupi!');
+        cash -= val;
+        const pos = portfolio[sym] || { lot: 0, avg: 0 };
+        pos.avg = ((pos.lot * pos.avg) + (lot * e.p)) / (pos.lot + lot);
+        pos.lot += lot;
+        portfolio[sym] = pos;
+        toast(`Order BELI ${lot} lot ${sym} @ ${fmtNum(e.p)} tereksekusi!`);
+      } else {
+        const pos = portfolio[sym];
+        if (!pos || pos.lot < lot) return toast('Lot saham tidak mencukupi!');
+        cash += val;
+        pos.lot -= lot;
+        if (pos.lot === 0) delete portfolio[sym];
+        toast(`Order JUAL ${lot} lot ${sym} @ ${fmtNum(e.p)} tereksekusi!`);
+      }
+      if (user) document.getElementById('navUserCash').textContent = fmtRp(cash);
+      renderTerminal();
+    }
+
+    function openPortfolio() {
+      let stockVal = 0, costVal = 0;
+      const html = Object.keys(portfolio).map(sym => {
+        const pos = portfolio[sym];
+        const e = getE(sym);
+        const cur = pos.lot * 100 * e.p;
+        const cost = pos.lot * 100 * pos.avg;
+        const pl = cur - cost;
+        stockVal += cur; costVal += cost;
+        return `<div class="kpi-card" style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <div><strong>${sym}</strong> <span class="text-muted">(${pos.lot} Lot • Avg ${fmtNum(pos.avg)})</span></div>
+          <div class="mono fw-bold ${pl>=0?'text-up':'text-down'}">${pl>=0?'+':''}${fmtRp(pl)}</div>
+        </div>`;
+      }).join('') || '<p class="text-muted" style="text-align:center;padding:20px;">Belum ada posisi saham aktif.</p>';
+      document.getElementById('portCash').textContent = fmtRp(cash);
+      document.getElementById('portVal').textContent = fmtRp(stockVal);
+      document.getElementById('portPL').textContent = fmtRp(stockVal - costVal);
+      document.getElementById('portHoldings').innerHTML = html;
+      document.getElementById('portfolioModal').classList.remove('hidden');
+    }
+
+    function initIhsg() {
+      const sel = document.getElementById('ihsgSector');
+      sectors.forEach(s => {
+        const o = document.createElement('option');
+        o.value = s.id; o.textContent = `${s.name} (${s.count})`; sel.appendChild(o);
+      });
+      document.getElementById('sectorCards').innerHTML = sectors.map(s => `
+        <div class="sector-card" onclick="document.getElementById('ihsgSector').value='${s.id}'; ihsgPage=1; renderIhsgTable();">
+          <div class="fw-bold" style="font-size:12px;">${s.name}</div>
+          <div class="mono text-up" style="font-size:11px;margin-top:3px;">${s.count} Emiten</div>
+        </div>`).join('');
+      renderIhsgTable();
+    }
+
+    function renderIhsgTable() {
+      const q = document.getElementById('ihsgSearch').value.trim().toUpperCase();
+      const sec = document.getElementById('ihsgSector').value;
+      const list = allEmitens.filter(e => (sec === 'ALL' || e.sec === sec) && (e.s.includes(q) || e.n.toUpperCase().includes(q)));
+      const per = 25, totalP = Math.max(1, Math.ceil(list.length / per));
+      if (ihsgPage > totalP) ihsgPage = totalP;
+      const slice = list.slice((ihsgPage - 1) * per, ihsgPage * per);
+      document.getElementById('ihsgTableBody').innerHTML = slice.map(e => {
+        const pct = ((e.p - e.o) / e.o) * 100;
+        return `<tr onclick="openSym('${e.s}')">
+          <td class="fw-bold" style="color:#fff;">${e.s}</td>
+          <td class="text-muted" style="font-family:var(--font-sans);">${e.n}</td>
+          <td class="text-dim" style="font-family:var(--font-sans);font-size:11px;">${e.sec}</td>
+          <td class="text-right fw-bold">${fmtNum(e.p)}</td>
+          <td class="text-right ${pct>=0?'text-up':'text-down'}">${pct>=0?'+':''}${pct.toFixed(2)}%</td>
+          <td class="text-right text-up">${fmtNum(e.p - e.tick)}</td>
+          <td class="text-right text-down">${fmtNum(e.p + e.tick)}</td>
+          <td class="text-center"><span class="badge ${e.isReal?'badge-up':'badge-neutral'}">${e.isReal?'Live Ref':'Simulasi'}</span></td>
+          <td class="text-center"><span class="badge badge-accent">Trade</span></td>
+        </tr>`;
+      }).join('');
+      document.getElementById('ihsgInfo').textContent = `Menampilkan ${slice.length} dari ${list.length} emiten`;
+      document.getElementById('ihsgPageNum').textContent = `${ihsgPage} / ${totalP}`;
+    }
+    function changePage(d) { ihsgPage = Math.max(1, ihsgPage + d); renderIhsgTable(); }
+
+    function renderHeatmap() {
+      document.getElementById('heatmapGrid').innerHTML = allEmitens.slice(0, 30).map(e => {
+        const pct = ((e.p - e.o) / e.o) * 100;
+        const bg = pct >= 1.5 ? '#059669' : pct >= 0 ? '#065f46' : pct > -1.5 ? '#7f1d1d' : '#dc2626';
+        return `<div class="heat-cell" style="background:${bg};" onclick="openSym('${e.s}')">
+          <div class="fw-extra" style="font-size:13px;color:#fff;">${e.s}</div>
+          <div class="mono" style="font-size:11px;color:rgba(255,255,255,0.9);margin-top:2px;">${pct>=0?'+':''}${pct.toFixed(2)}%</div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderIpo() {
+      document.getElementById('ipoGrid').innerHTML = ipoList.map(i => `
+        <div class="media-card">
+          <img src="${i.img}" alt="${i.name}" />
+          <div class="media-card-body">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+              <strong class="mono">${i.code}</strong>
+              <span class="badge badge-up">${i.stage}</span>
+            </div>
+            <div class="fw-bold" style="font-size:14px;">${i.name}</div>
+            <div class="text-muted" style="font-size:11px;margin:4px 0 12px;">${i.sector} • Listing ${i.date}</div>
+            <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <span class="mono fw-bold" style="font-size:12px;">${i.price}</span>
+              <button class="btn btn-primary btn-sm" onclick="toast('Pemesanan e-IPO ${i.code} dicatat (Simulasi).')">Pesan</button>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
+    function setSent(s) {
+      sentMode = s;
+      document.getElementById('sentBull').className = s==='BULLISH' ? 'badge badge-up' : 'badge badge-neutral';
+      document.getElementById('sentBear').className = s==='BEARISH' ? 'badge badge-down' : 'badge badge-neutral';
+    }
+    function postStream() {
+      const txt = document.getElementById('streamInput').value.trim();
+      if (!txt) return;
+      streamPosts.unshift({ user: user ? user.name : 'Tamu_Investor', tag: 'MEMBER', time: 'Baru saja', sent: sentMode, text: txt, likes: 1 });
+      document.getElementById('streamInput').value = '';
+      renderStream();
+      toast('Postingan berhasil diterbitkan ke Stream!');
+    }
+    function renderStream() {
+      document.getElementById('streamFeed').innerHTML = streamPosts.map((p, i) => `
+        <div class="stream-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="avatar">${p.user[0]}</div>
+              <div>
+                <div class="fw-bold" style="font-size:12px;">${p.user} <span class="badge badge-neutral">${p.tag}</span></div>
+                <div class="text-dim" style="font-size:10px;">${p.time}</div>
+              </div>
+            </div>
+            <span class="badge ${p.sent==='BULLISH'?'badge-up':'badge-down'}">${p.sent==='BULLISH'?'▲ Bullish':'▼ Bearish'}</span>
+          </div>
+          <p style="font-size:12px;line-height:1.6;">${p.text.replace(/\$([A-Z]{4})/g, '<b class="text-up" style="cursor:pointer;" onclick="openSym(\'$1\')">$$$1</b>')}</p>
+          <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:11px;">
+            <button class="btn btn-ghost btn-sm" onclick="streamPosts[${i}].likes++; renderStream();">👍 ${p.likes} Suka</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderNews() {
+      document.getElementById('newsGrid').innerHTML = realNews.map(n => `
+        <a class="media-card" href="${n.url}" target="_blank" rel="noopener noreferrer">
+          <img src="${n.img}" alt="${n.source}" />
+          <div class="media-card-body">
+            <span class="badge badge-up" style="width:fit-content;margin-bottom:8px;">${n.source}</span>
+            <div class="fw-bold" style="font-size:14px;">${n.title}</div>
+            <p class="text-muted" style="font-size:12px;margin:6px 0 12px;flex:1;">${n.desc}</p>
+            <span class="text-up fw-bold" style="font-size:12px;">Buka ${n.source} ↗</span>
+          </div>
+        </a>`).join('');
+    }
+
+    function tick() {
+      ihsgVal += (Math.random() - 0.48) * 1.6;
+      const pct = ((ihsgVal - 7185.38) / 7185.38) * 100;
+      const str = `${ihsgVal.toFixed(2).replace('.', ',')} (${pct>=0?'+':''}${pct.toFixed(2).replace('.', ',')}%)`;
+      document.getElementById('navIhsg').textContent = str;
+      document.getElementById('heroIhsg').textContent = ihsgVal.toFixed(2).replace('.', ',');
+      document.getElementById('heroIhsgChg').textContent = `${pct>=0?'+':''}${(ihsgVal-7185.38).toFixed(2)} (${pct>=0?'+':''}${pct.toFixed(2)}%)`;
+      const e = allEmitens[Math.floor(Math.random() * 20)];
+      e.p = Math.max(50, e.p + ((Math.random() - 0.49) > 0 ? e.tick : -e.tick));
+      renderLanding();
+    }
+
+    updateAuthUI();
+    initIhsg();
+    renderHeatmap();
+    renderIpo();
+    renderStream();
+    renderNews();
+    renderLanding();
+    setInterval(tick, 2200);
+  </script>
+</body>
+</html>
